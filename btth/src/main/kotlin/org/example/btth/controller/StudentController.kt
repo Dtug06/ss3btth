@@ -19,10 +19,10 @@ class StudentController(
 
     @GetMapping("/students")
     fun listStudents(
-        @RequestParam(required = false) search: String?,
-        @RequestParam(required = false) faculty: String?,
-        @RequestParam(required = false) sortBy: String?,
-        @RequestParam(required = false, defaultValue = "false") notFound: Boolean,
+        @RequestParam(name = "search", required = false) search: String?,
+        @RequestParam(name = "faculty", required = false) faculty: String?,
+        @RequestParam(name = "sortBy", required = false) sortBy: String?,
+        @RequestParam(name = "notFound", required = false, defaultValue = "false") notFound: Boolean,
         model: Model
     ): String {
         val students = studentService.getStudents(search, faculty, sortBy)
